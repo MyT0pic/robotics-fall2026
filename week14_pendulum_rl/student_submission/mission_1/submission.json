@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "mission": "mission_1",
+  "timestamp": "2026-12-19T21:00:00",
+  "student": {
+    "name": "Oscar Pan",
+    "student_id": "oscar.pan04@login.cuny.edu",
+    "section": "Week 14 (Lab 12)"
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "cos_theta",
+    "pole_angle",
+    "pole_angular_velocity",
+    "cart_position",
+    "cart_velocity"
+  ],
+  "actions": [
+    -25.0,
+    0.0,
+    25.0
+  ],
+  "reward_function": "2 x cart position + 1 x pole angular velocity + 2 x alive each step + 1 x pole angle",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 159,
+    "mean_abs_cart_fraction": 0.1096
+  },
+  "explanations": {
+    "reward": "This reward function is designed to have the agent control the cart so that it will remain near the center and an upright pole position. |cart position| to encourage cart position in the center, 2cos(pole angular velocity) to encourage moving the pole in case of extreme counter-balance maneuver (x-direction), alive points for continuous step encouragement, and |cos(pole angle)| to encourage upright pole position.",
+    "observation": "Initially I thought that the cart's position and velocity, and pole's angular position and velocity is important information to allow the agent to ensure near-center cart position and upright and stable pole position.",
+    "action": "The left push and right push are needed to move the cart drastically to balance the pole, and the no-action command is needed to apply gentle push to prevent the cart from moving too drastically to overshoot the balance needed for the pole.",
+    "policy_map": "The agent learned that the pole angle should be near stable position of between -13 degrees to 13 degrees and with an angular velocity of -2 units to 1 unit at least. The most preferred value and state is between 0 to ~13 degrees with 0 to -1 unit of angular velocity. Hence, the agent develops a preference for a slow angular velocity and upright pole position."
+  },
+  "activity_gifs": []
+}

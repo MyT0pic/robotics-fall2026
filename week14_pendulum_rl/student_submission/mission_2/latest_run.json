@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "saved_at": "2026-12-19T21:02:07",
+  "activity": "mission_2",
+  "algorithm": "DQN",
+  "observations": [
+    "cos_theta",
+    "pole_angle",
+    "pole_angular_velocity",
+    "cart_position"
+  ],
+  "actions": [
+    -25.0,
+    0.0,
+    25.0
+  ],
+  "reward_function": "2 x cart position + 1 x pole angular velocity + 2 x alive each step + 1 x pole angle",
+  "episodes": 170,
+  "evaluation": {
+    "steps": 144,
+    "cartpole_score": 144.0,
+    "shaped_reward": 213.69991410675206
+  }
+}
